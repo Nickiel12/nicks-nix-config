@@ -3,6 +3,7 @@
 {
   services.postgresql = {
     enable = true;
+    package = pkgs.postgresql_19;
     enableTCPIP = true;
     ensureDatabases = [ "nextcloud" "planka" ];
     ensureUsers = [
@@ -14,6 +15,11 @@
         name = "planka";
         ensureDBOwnership = true;
       }
+    ];
+    initdbArgs = [
+      "--no-data-checksums"
+      "--locale=en_US.UTF-8"
+      "--encoding=UTF8"
     ];
     authentication = lib.mkForce ''
       # TYPE  DATABASE        USER            ADDRESS                 METHOD
